@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul Ajar Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  
+</head>
+
+<body class="dark-mode loading">
+  <div class="app">
+    <div class="header-section">
+  <div class="hero">
+    <p class="hero-badge">Modul Ajar Interaktif • Informatika</p>
+
+    <h1 class="hero-title">
+      Aplikasi Kasir Sederhana dengan Python
+    </h1>
+
+    <p class="hero-subtitle">
+      Media pembelajaran berbasis project untuk siswa kelas X SMK
+    </p>
+
+    <div class="hero-info">
+  <span class="hero-name">👩‍🏫 Cindi Widiana, S. Kom., Gr.</span>
+  <span class="hero-role">Guru Informatika</span>
+  <span class="hero-tag">Kurikulum Merdeka</span>
+</div>
+<p class="hero-credit">
+  Media pembelajaran berbasis Project Based Learning (PjBL)
+</p>
+  </div>
+</div>
+
+    <nav class="nav">
+      <button class="nav-btn active" onclick="show('overview')">Gambaran umum</button>
+      <button class="nav-btn" onclick="show('cp')">CP & tujuan</button>
+      <button class="nav-btn" onclick="show('pertemuan')">Kegiatan belajar</button>
+      <button class="nav-btn" onclick="show('materi')">Materi & kode</button>
+      <button class="nav-btn" onclick="show('simulator')">Simulator kasir</button>
+      <button class="nav-btn" onclick="show('quiz')">Kuis mandiri</button>
+      <button class="nav-btn" onclick="show('rubrik')">Rubrik nilai</button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+     OVERVIEW
+═══════════════════════════════════════════ -->
+    <div id="s-overview" class="section active">
+      <div class="grid4" style="margin-bottom:1rem">
+        <div class="metric">
+          <div class="metric-label">Mata pelajaran</div>
+          <div class="metric-val" style="font-size:14px">Informatika</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Kelas / Fase</div>
+          <div class="metric-val" style="font-size:16px">X / E</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Alokasi waktu</div>
+          <div class="metric-val" style="font-size:16px">8 JP</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Pertemuan</div>
+          <div class="metric-val" style="font-size:16px">4×</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Topik pembelajaran</h2>
+        <p style="font-size:16px;color:var(--color-text-primary);font-weight:500;margin-bottom:8px">Membuat Aplikasi
+          Kasir
+          Sederhana dengan Python</p>
+        <p>Siswa merancang dan membangun program kasir berbasis Python secara berkelompok menggunakan pendekatan <strong
+            style="font-weight:500">Project Based Learning</strong>.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+          <span class="badge badge-blue">Kurikulum Merdeka</span>
+          <span class="badge badge-green">Project Based Learning</span>
+          <span class="badge badge-purple">Berpikir Komputasional</span>
+          <span class="badge badge-amber">Literasi Digital</span>
+          <span class="badge badge-coral">4C Skills</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Peta perjalanan belajar</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-blue"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <h3>Pertemuan 1 – Dasar Python</h3>
+                <p>Variabel, tipe data, input/output, operator. Pembentukan kelompok & perencanaan proyek.</p>
+              </div>
+              <span class="badge badge-blue" style="margin-left:8px;flex-shrink:0">P-1</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-green"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <h3>Pertemuan 2 – Kontrol & Fungsi</h3>
+                <p>if-elif-else, while/for, def. Workshop kelompok bangun modul kasir.</p>
+              </div>
+              <span class="badge badge-green" style="margin-left:8px;flex-shrink:0">P-2</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-amber"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <h3>Pertemuan 3 – Integrasi & Fitur</h3>
+                <p>Gabungkan semua fungsi, kembangkan fitur tambahan, buat flowchart.</p>
+              </div>
+              <span class="badge badge-amber" style="margin-left:8px;flex-shrink:0">P-3</span>
+            </div>
+          </div>
+          <div class="tl-item" style="margin-bottom:0">
+            <div class="tl-dot tl-dot-purple"></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <h3>Pertemuan 4 – Demo & Evaluasi</h3>
+                <p>Presentasi proyek, demo program, tes individu, refleksi.</p>
+              </div>
+              <span class="badge badge-purple" style="margin-left:8px;flex-shrink:0">P-4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Profil Pelajar Pancasila</h2>
+        <div class="grid2" style="margin-top:4px">
+          <div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0">
+            <div style="font-size:16px;width:22px;flex-shrink:0">🌱</div>
+            <div>
+              <p style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Bernalar kritis</p>
+              <p style="font-size:12px">Analisis bug & logika program</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0">
+            <div style="font-size:16px;width:22px;flex-shrink:0">🎨</div>
+            <div>
+              <p style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Kreatif</p>
+              <p style="font-size:12px">Kembangkan fitur orisinal</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0">
+            <div style="font-size:16px;width:22px;flex-shrink:0">🤝</div>
+            <div>
+              <p style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Bergotong royong</p>
+              <p style="font-size:12px">Kolaborasi coding tim</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0">
+            <div style="font-size:16px;width:22px;flex-shrink:0">💡</div>
+            <div>
+              <p style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Mandiri</p>
+              <p style="font-size:12px">Kelola tugas & debug mandiri</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     CP & TUJUAN
+═══════════════════════════════════════════ -->
+    <div id="s-cp" class="section">
+      <div class="card"
+        style="border-left:3px solid #185FA5;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+        <span class="badge badge-blue" style="margin-bottom:8px">Capaian Pembelajaran – Fase E</span>
+        <p>Peserta didik menerapkan berpikir komputasional untuk menyelesaikan persoalan nyata menggunakan struktur
+          data,
+          algoritma, dan paradigma pemrograman prosedural dengan Python.</p>
+      </div>
+
+      <div class="card">
+        <h2>Tujuan pembelajaran</h2>
+        <div class="tp-row">
+          <div class="tp-num">TP-1</div>
+          <div class="tp-text">Menjelaskan konsep variabel, tipe data, input/output, dan operator aritmetika dalam
+            Python
+          </div>
+        </div>
+        <div class="tp-row">
+          <div class="tp-num">TP-2</div>
+          <div class="tp-text">Menggunakan struktur kontrol percabangan dan perulangan untuk membangun alur program yang
+            logis</div>
+        </div>
+        <div class="tp-row">
+          <div class="tp-num">TP-3</div>
+          <div class="tp-text">Mengorganisasi kode dengan fungsi (<code>def</code>) agar program terstruktur dan dapat
+            digunakan kembali</div>
+        </div>
+        <div class="tp-row">
+          <div class="tp-num">TP-4</div>
+          <div class="tp-text">Merancang dan mengimplementasikan aplikasi kasir yang mencakup penambahan item, kalkulasi
+            total, diskon, dan struk belanja</div>
+        </div>
+        <div class="tp-row">
+          <div class="tp-num">TP-5</div>
+          <div class="tp-text">Mempresentasikan dan mendokumentasikan hasil proyek secara kolaboratif menggunakan
+            prinsip
+            4C</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Keterampilan 4C yang dikembangkan</h2>
+        <div class="grid2" style="margin-top:6px">
+          <div class="pjbl-phase phase-blue">
+            <div class="phase-title">Critical Thinking</div>
+            <div class="phase-desc">Analisis logika program, debug error, evaluasi solusi</div>
+          </div>
+          <div class="pjbl-phase phase-green">
+            <div class="phase-title">Creativity</div>
+            <div class="phase-desc">Desain fitur orisinal, UI struk, nama program unik</div>
+          </div>
+          <div class="pjbl-phase phase-amber">
+            <div class="phase-title">Collaboration</div>
+            <div class="phase-desc">Bagi modul kode, peer review, bantu debug teman</div>
+          </div>
+          <div class="pjbl-phase phase-purple">
+            <div class="phase-title">Communication</div>
+            <div class="phase-desc">Presentasi demo, jelaskan kode, dokumentasi proyek</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     KEGIATAN BELAJAR
+═══════════════════════════════════════════ -->
+    <div id="s-pertemuan" class="section">
+      <div class="step-bar" id="step-bar">
+        <div class="step-item active" onclick="setP(0)">
+          <div class="step-pill"></div>
+          <div class="step-label">P-1 Dasar</div>
+        </div>
+        <div class="step-item" onclick="setP(1)">
+          <div class="step-pill"></div>
+          <div class="step-label">P-2 Kontrol</div>
+        </div>
+        <div class="step-item" onclick="setP(2)">
+          <div class="step-pill"></div>
+          <div class="step-label">P-3 Integrasi</div>
+        </div>
+        <div class="step-item" onclick="setP(3)">
+          <div class="step-pill"></div>
+          <div class="step-label">P-4 Demo</div>
+        </div>
+      </div>
+      <div id="p-content"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     MATERI & KODE
+═══════════════════════════════════════════ -->
+    <div id="s-materi" class="section">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem" id="materi-tabs">
+        <button class="toggle-btn on" onclick="setMateri(0,this)">Variabel & I/O</button>
+        <button class="toggle-btn" onclick="setMateri(1,this)">if-elif-else</button>
+        <button class="toggle-btn" onclick="setMateri(2,this)">Fungsi (def)</button>
+        <button class="toggle-btn" onclick="setMateri(3,this)">Kasir lengkap</button>
+      </div>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     SIMULATOR KASIR
+═══════════════════════════════════════════ -->
+    <div id="s-simulator" class="section">
+      <div class="card">
+        <h2>Simulator kasir Python</h2>
+        <p style="margin-bottom:1rem">Coba simulasikan transaksi kasir untuk memahami cara kerja program.</p>
+        <div id="sim-items"></div>
+        <div style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap">
+          <div style="flex:1;min-width:120px"><label
+              style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">Nama
+              produk</label><input type="text" id="s-nama" placeholder="cth: Nasi Goreng" style="width:100%"></div>
+          <div style="min-width:100px"><label
+              style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">Harga
+              (Rp)</label><input type="number" id="s-harga" placeholder="5000" style="width:100%"></div>
+          <div style="min-width:70px"><label
+              style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px">Qty</label><input
+              type="number" id="s-qty" value="1" min="1" style="width:100%"></div>
+          <div style="display:flex;align-items:flex-end"><button class="sim-btn" onclick="addItem()">+ Tambah</button>
+          </div>
+        </div>
+        <button class="sim-btn" onclick="cetakStruk()"
+          style="width:100%;margin-bottom:1rem;background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-secondary)">Cetak
+          struk</button>
+        <div id="struk-output"></div>
+      </div>
+      <div class="card">
+        <h2>Tabel diskon otomatis</h2>
+        <div id="diskon-table"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     KUIS
+═══════════════════════════════════════════ -->
+    <div id="s-quiz" class="section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <h2 style="margin:0">Kuis mandiri</h2>
+          <span id="quiz-score-badge" class="badge badge-blue">0 / 5 benar</span>
+        </div>
+        <div id="quiz-content"></div>
+        <div style="display:flex;gap:8px;margin-top:1rem">
+          <button class="sim-btn" onclick="checkQuiz()" style="flex:1">Periksa jawaban</button>
+          <button class="sim-btn" onclick="resetQuiz()"
+            style="background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-secondary)">Reset</button>
+        </div>
+        <div id="quiz-result" style="margin-top:1rem"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     RUBRIK
+═══════════════════════════════════════════ -->
+    <div id="s-rubrik" class="section">
+      <div class="card">
+        <h2>Rubrik penilaian proyek</h2>
+        <p style="margin-bottom:1rem">Nilai akhir = Proyek 40% + Presentasi 25% + Tes 25% + Sikap 10%</p>
+        <div id="rubrik-content"></div>
+      </div>
+      <div class="card">
+        <h2>Kalkulator nilai</h2>
+        <div id="nilai-calc"></div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Nilai akhir</span>
+            <span id="nilai-akhir" style="font-size:24px;font-weight:500;color:#185FA5">–</span>
+          </div>
+          <div style="margin-top:8px">
+            <div class="score-bar">
+              <div class="score-fill" id="nilai-bar" style="width:0%"></div>
+            </div>
+          </div>
+          <p id="predikat" style="font-size:13px;text-align:center;margin-top:6px"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+  <div class="footer-content">
+
+    <h3 class="footer-name">
+      Cindi Widiana, S. Kom., Gr.
+    </h3>
+
+    <p class="footer-desc">
+      Guru Informatika • Modul Ajar Interaktif • Kurikulum Merdeka
+    </p>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-copy">
+      © 2025 Modul Ajar Interaktif. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
+  <script src="js/function.js"></script>
+
+</body>
+
+</html>
