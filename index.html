@@ -12,8 +12,11 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   
 </head>
-
+<body class="loading">
 <body class="dark-mode loading">
+  <div class="loader">
+  <div class="loader-text">Loading Modul...</div>
+</div>
   <div class="app">
     <div class="header-section">
   <div class="hero">
@@ -39,13 +42,17 @@
 </div>
 
     <nav class="nav">
-      <button class="nav-btn active" onclick="show('overview')">Gambaran umum</button>
-      <button class="nav-btn" onclick="show('cp')">CP & tujuan</button>
-      <button class="nav-btn" onclick="show('pertemuan')">Kegiatan belajar</button>
-      <button class="nav-btn" onclick="show('materi')">Materi & kode</button>
-      <button class="nav-btn" onclick="show('simulator')">Simulator kasir</button>
-      <button class="nav-btn" onclick="show('quiz')">Kuis mandiri</button>
-      <button class="nav-btn" onclick="show('rubrik')">Rubrik nilai</button>
+      <button class="nav-btn active" onclick="show('overview', this)">Gambaran umum</button>
+      <button class="nav-btn" onclick="show('cp', this)">CP & tujuan</button>
+      <button class="nav-btn" onclick="show('pertemuan', this)">Kegiatan belajar</button>
+      <button class="nav-btn" onclick="show('asesmen', this)">Asesmen</button>
+      <button class="nav-btn" onclick="show('media', this)">Media</button>
+      <button class="nav-btn" onclick="show('materi', this)">Materi & kode</button>
+      <button class="nav-btn" onclick="show('simulator', this)">Simulator kasir</button>
+      <button class="nav-btn" onclick="show('quiz', this)">Kuis mandiri</button>
+      <button class="nav-btn" onclick="show('lkpd', this)">LKPD</button>
+      <button class="nav-btn" onclick="show('rubrik', this)">Rubrik nilai</button>
+<button class="nav-btn" onclick="show('refleksi', this)">Refleksi</button>
     </nav>
 
     <!-- ═══════════════════════════════════════════
@@ -234,6 +241,33 @@
       </div>
     </div>
 
+     <!-- ═══════════════════════════════════════════
+     ASESMEN
+═══════════════════════════════════════════ -->
+<div id="s-asesmen" class="section">
+  <div class="card">
+    <h2>Asesmen Pembelajaran</h2>
+
+    <h3>1. Asesmen Diagnostik</h3>
+    <p>Tanya jawab awal terkait pemahaman dasar Python (variabel & input).</p>
+
+    <h3>2. Asesmen Formatif</h3>
+    <ul>
+      <li>Kuis interaktif pada menu "Kuis Mandiri"</li>
+      <li>Observasi aktivitas coding siswa</li>
+    </ul>
+
+    <h3>3. Asesmen Sumatif</h3>
+    <ul>
+      <li>Proyek aplikasi kasir (kelompok)</li>
+      <li>Presentasi hasil program</li>
+    </ul>
+
+    <h3>Kriteria Penilaian</h3>
+    <p>Mengacu pada rubrik yang tersedia pada menu "Rubrik Nilai".</p>
+  </div>
+</div>
+
     <!-- ═══════════════════════════════════════════
      KEGIATAN BELAJAR
 ═══════════════════════════════════════════ -->
@@ -271,6 +305,25 @@
       </div>
       <div id="materi-content"></div>
     </div>
+
+    <!-- ═══════════════════════════════════════════
+     MEDIA PEMBELAJARAN
+═══════════════════════════════════════════ -->
+<div id="s-media" class="section">
+  <div class="card">
+    <h2>Media Pembelajaran</h2>
+
+    <ul>
+      <li>Website modul ajar interaktif</li>
+      <li>Simulator kasir berbasis web</li>
+      <li>Code Python (VSCode)</li>
+      <li>LCD Proyektor</li>
+      <li>Laptop siswa</li>
+    </ul>
+
+    <p>Media ini mendukung pembelajaran berbasis Project Based Learning dan meningkatkan interaktivitas siswa.</p>
+  </div>
+</div>
 
     <!-- ═══════════════════════════════════════════
      SIMULATOR KASIR
@@ -324,6 +377,59 @@
     </div>
 
     <!-- ═══════════════════════════════════════════
+     LKPD
+═══════════════════════════════════════════ -->
+<div id="s-lkpd" class="section">
+  <div class="card">
+    <h2>LKPD – Proyek Aplikasi Kasir</h2>
+    <p><strong>Tujuan:</strong> Siswa mampu membuat aplikasi kasir sederhana menggunakan Python.</p>
+
+    <h3>Alat & Bahan</h3>
+    <ul>
+      <li>Laptop / PC</li>
+      <li>Python / VSCode</li>
+      <li>Modul ajar digital</li>
+    </ul>
+
+    <h3>Langkah Kerja</h3>
+    <ol>
+      <li>Buat program input produk (nama, harga, jumlah)</li>
+      <li>Gunakan percabangan untuk menentukan diskon</li>
+      <li>Gunakan fungsi untuk menghitung total</li>
+      <li>Tampilkan struk belanja</li>
+    </ol>
+
+    <h3>Output</h3>
+    <p>Program kasir sederhana yang dapat menghitung total belanja dan menampilkan struk.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     REFLEKSI & TINDAK LANJUT
+═══════════════════════════════════════════ -->
+<div id="s-refleksi" class="section">
+  <div class="card">
+    <h2>Refleksi Pembelajaran</h2>
+
+    <h3>Refleksi Siswa</h3>
+    <ul>
+      <li>Apa yang sudah dipahami?</li>
+      <li>Bagian mana yang masih sulit?</li>
+      <li>Bagaimana kerja sama tim?</li>
+    </ul>
+
+    <h3>Refleksi Guru</h3>
+    <p>Guru mengevaluasi ketercapaian tujuan pembelajaran dan efektivitas metode PjBL.</p>
+
+    <h3>Tindak Lanjut</h3>
+    <ul>
+      <li><strong>Remedial:</strong> Siswa mengulang materi dasar Python</li>
+      <li><strong>Pengayaan:</strong> Menambahkan fitur diskon & database</li>
+    </ul>
+  </div>
+</div>
+
+    <!-- ═══════════════════════════════════════════
      RUBRIK
 ═══════════════════════════════════════════ -->
     <div id="s-rubrik" class="section">
@@ -373,6 +479,7 @@
 
   <script src="js/function.js"></script>
 
+</body>
 </body>
 
 </html>

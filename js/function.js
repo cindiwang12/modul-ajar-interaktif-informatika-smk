@@ -1,5 +1,6 @@
 window.addEventListener("load", () => {
   document.body.classList.remove("loading");
+  document.querySelector(".loader").style.display = "none";
 });
 
 const pertemuanData = [{ title: "Pertemuan 1 – Dasar Python & perencanaan proyek", badge: "badge-blue", phases: [{ cls: "phase-blue", title: "Pendahuluan (10 menit)", desc: "Buka kelas dengan ice-breaking: tayangkan video struk digital. Ajukan pertanyaan pemantik: 'Bagaimana kasir menghitung otomatis?' Sampaikan tujuan 4 pertemuan ke depan." }, { cls: "phase-green", title: "Fase PjBL 1 – Pertanyaan mendasar (25 menit)", desc: "Demo program kasir jadi → siswa identifikasi input & output → eksplorasi variabel, tipe data str/int/float, input(), print(), f-string, operator aritmetika." }, { cls: "phase-amber", title: "Fase PjBL 2 – Desain proyek (25 menit)", desc: "Bagi kelompok 3–4 orang. Isi Lembar Perencanaan: nama aplikasi, daftar fitur minimal, pembagian tugas anggota. Guru berkeliling membimbing." }, { cls: "phase-purple", title: "Penutup & refleksi (10 menit)", desc: "2 kelompok presentasi rencana singkat (2 menit). Isi exit ticket: 'Hal baru hari ini...' Tugas: pelajari if-elif-else & while di W3Schools." }] }, { title: "Pertemuan 2 – Kontrol alur & fungsi", badge: "badge-green", phases: [{ cls: "phase-blue", title: "Pendahuluan (10 menit)", desc: "Review P-1 dengan kuis lisan 5 soal cepat. Skenario: 'Bagaimana kasir terus tambah item tanpa restart?' → bangun kebutuhan while." }, { cls: "phase-green", title: "Fase PjBL 3 – Coding bersama (30 menit)", desc: "Live coding if-elif-else (fitur diskon bertingkat) dan while True + break (input berulang). Siswa ikuti di laptop masing-masing." }, { cls: "phase-amber", title: "Fase PjBL 3 – Workshop kelompok (30 menit)", desc: "Bangun modul: fungsi hitung_diskon(), tambah_item(), dan loop utama program. Guru berkeliling, catat kelompok perlu bantuan." }, { cls: "phase-coral", title: "Penutup (10 menit)", desc: "Tiap kelompok tampilkan progress kode (screenshot/live mini). Guru beri umpan balik formative. Siswa catat perbaikan." }] }, { title: "Pertemuan 3 – Integrasi & pengembangan", badge: "badge-amber", phases: [{ cls: "phase-blue", title: "Pendahuluan (10 menit)", desc: "Tampilkan hasil P-2. Diskusi: error/tantangan yang ditemukan dan solusinya. Bahas teknik debugging Python." }, { cls: "phase-green", title: "Integrasi kode (40 menit)", desc: "Gabungkan main(), cetak_struk(), hitung_diskon() menjadi program utuh. Program harus berjalan penuh tanpa error sebelum lanjut." }, { cls: "phase-amber", title: "Pengembangan fitur (20 menit)", desc: "Tambah ≥1 fitur: [Dasar] validasi input; [Menengah] riwayat transaksi; [Lanjutan] menu interaktif. Buat flowchart di Draw.io." }, { cls: "phase-purple", title: "Penutup (10 menit)", desc: "Persiapan presentasi P-4: susun slide/demo. Pastikan program berjalan sempurna di berbagai skenario transaksi." }] }, { title: "Pertemuan 4 – Presentasi, evaluasi & refleksi", badge: "badge-purple", phases: [{ cls: "phase-blue", title: "Pendahuluan (5 menit)", desc: "Mekanisme presentasi: 5 menit demo + 3 menit tanya jawab per kelompok. Siswa lain berperan sebagai 'investor/penguji'." }, { cls: "phase-green", title: "Presentasi kelompok (60 menit)", desc: "Demo program kasir nyata. Jelaskan kode: fungsi, logika, fitur unggulan. Ceritakan tantangan dan cara mengatasinya." }, { cls: "phase-amber", title: "Asesmen sumatif individu (15 menit)", desc: "Siswa kerjakan soal evaluasi (10 PG + 2 esai) via Google Forms atau tertulis. Dilarang buka kode atau berdiskusi." }, { cls: "phase-purple", title: "Refleksi & penutup (10 menit)", desc: "Guru apresiasi semua kelompok. Siswa isi lembar refleksi. Koneksi ke dunia kerja: sistem POS, ERP, kasir digital." }] }];
@@ -103,16 +104,19 @@ let quizChecked = false;
 
 function fmt(n) { return new Intl.NumberFormat('id-ID').format(Math.round(n)) }
 
-function show(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('s-' + id).classList.add('active');
-  event.target.classList.add('active');
-  if (id === 'pertemuan') renderPertemuan(0);
-  if (id === 'materi') renderMateri(0);
-  if (id === 'simulator') renderSim();
-  if (id === 'quiz') renderQuiz();
-  if (id === 'rubrik') renderRubrik();
+function show(section, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'))
+  document.getElementById('s-' + section).classList.add('active')
+
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'))
+  el.classList.add('active')
+
+  // ✅ TAMBAHKAN INI (PENTING!)
+  if (section === 'pertemuan') renderPertemuan(0);
+  if (section === 'materi') renderMateri(0);
+  if (section === 'simulator') renderSim();
+  if (section === 'quiz') renderQuiz();
+  if (section === 'rubrik') renderRubrik();
 }
 
 function setP(i) {
@@ -247,6 +251,7 @@ function calcNilai() {
   const c = na >= 80 ? '#3B6D11' : na >= 70 ? '#854F0B' : '#A32D2D';
   document.getElementById('predikat').innerHTML = `<span style="color:${c};font-weight:500">${p}</span>`;
 }
+
 
 renderPertemuan(0);
 renderMateri(0);
